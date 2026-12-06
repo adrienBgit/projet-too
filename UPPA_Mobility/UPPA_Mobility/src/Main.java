@@ -19,7 +19,8 @@ public class Main {
         //3
         Bike B104 = new Bike("B-104",true);
 
-
+        //4
+        CampusNord.addBike(B104);
 
 
 
