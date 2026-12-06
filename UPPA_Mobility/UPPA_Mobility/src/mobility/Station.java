@@ -8,21 +8,23 @@ public class Station{
 	private int CapaciteMax;
 	private List<Bike> bikes;
 
-
+	//Constructeur
 	public Station(String NomStation, int CapaciteMax){
 		this.NomStation = NomStation;
 		this.CapaciteMax = CapaciteMax;
 		this.bikes = new ArrayList<>();
-	};
+	}
 
+	//Getter
 	public String getName() {
 		return this.NomStation;
-	};
+	}
 
 	public int getCapacity() {
 		return this.CapaciteMax;
-	};
+	}
 	
+
 	public boolean isFull(){
 		return this.bikes.size() >= this.CapaciteMax;
 	}

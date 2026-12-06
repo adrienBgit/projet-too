@@ -5,24 +5,24 @@ public class Bike{
 	private Boolean Dispo;
 	
 
-
+	//Constructeur
 	public Bike(String id_Bike, Boolean Dispo){
 		this.id_Bike = id_Bike;
 		this.Dispo = Dispo;
-	};
+	}
 
+	//Getter
 	public String getId() {
 		return this.id_Bike;
-	};
+	}
 
 	public Boolean isAvailable() {
 		return this.Dispo;
 	}
 
+	//Setter
 	public void setAvailable(boolean available) {
         this.Dispo = available;
     }
 
 }
-
-//test m

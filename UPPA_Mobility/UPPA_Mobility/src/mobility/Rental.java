@@ -8,6 +8,7 @@ public class Rental {
     private LocalDateTime startTime;
     private LocalDateTime returnTime;
     
+    //Constructeur
     public Rental(User user, Bike bike, LocalDateTime startTime) {
         if (user == null || bike == null || startTime == null) {
             throw new IllegalArgumentException("Les paramètres d'une location ne peuvent être nuls");
@@ -19,6 +20,7 @@ public class Rental {
         this.returnTime = null;
     }
 
+    //Getter
     public User getUser(){
         return this.user;
     }
@@ -32,6 +34,7 @@ public class Rental {
         return this.returnTime;
     }
 
+    
     public boolean isActive(){
         return returnTime == null;
     }
