@@ -8,5 +8,9 @@ import mobility.User;
 public class Main {
     public static void main(String[] args) {
         MobilityService service = new MobilityService();
+
+        //1
+        Station CampusNord = new Station("CampusNord", 20);
+        Station Bibliotheque = new Station("Bibliothèque",20);
     }
 }
