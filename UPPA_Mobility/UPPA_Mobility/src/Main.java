@@ -25,7 +25,8 @@ public class Main {
         //5
         Rental rental = service.rentBike(alice, b104, campusNord, LocalDateTime.of(2026,12,6,9,0));
         System.out.println("Alice Emprunte le vélo B-104 au CampusNord le 6 décembre 2026 à 9h00");
-
+        //6
+        System.out.println("Le vélo B-104 est-il toujours présent dans le Campus Nord? : " + campusNord.containsBike(b104));
 
 
     }
