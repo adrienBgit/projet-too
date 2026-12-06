@@ -4,6 +4,9 @@ import java.time.LocalDateTime;
 
 public class MobilityService{
 
+    //Méthodes
+
+    //Emprunte un vélo dans sa station et enregistre l'heure de l'emprunt
     public Rental rentBike(User user, Bike bike, Station station, LocalDateTime startTime){
         if(user == null || bike == null || station == null || startTime == null){
             throw new IllegalArgumentException("Tous les paramètres doivent être fournis");
@@ -20,6 +23,7 @@ public class MobilityService{
         return new Rental(user, bike, startTime);
     }
 
+    //Rends un vélo dans une station et enregistre l'heure de retour
     public void returnBike(Rental rental, Station station, LocalDateTime returnTime){
         if(rental == null || station == null || returnTime == null){
             throw new IllegalArgumentException("Parametres invalides");

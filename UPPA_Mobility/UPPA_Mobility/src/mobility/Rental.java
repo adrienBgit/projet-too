@@ -34,10 +34,13 @@ public class Rental {
         return this.returnTime;
     }
 
+    //Méthodes
     
+    //Vérifie si la location est toujours en cours
     public boolean isActive(){
         return returnTime == null;
     }
+    //Termine une location et enregistre l'heure de retour
     public void finish(LocalDateTime returnTime){
         if(returnTime == null){
             throw new IllegalArgumentException("Le temps de retour ne peut pas être nul");
@@ -48,4 +51,3 @@ public class Rental {
         this.returnTime = returnTime;
     }
 }
-

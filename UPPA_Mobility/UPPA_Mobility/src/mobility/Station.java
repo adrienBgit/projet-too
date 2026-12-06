@@ -24,11 +24,13 @@ public class Station{
 		return this.CapaciteMax;
 	}
 	
+	//Méthodes
 
+	//vérifie si la Station est pleine
 	public boolean isFull(){
 		return this.bikes.size() >= this.CapaciteMax;
 	}
-	
+	//Ajoute un vélo dans une station
 	public void addBike(Bike bike) {
 		if(bike == null) {
 			throw new IllegalArgumentException("Le vélo ne peut être nul");
@@ -38,9 +40,11 @@ public class Station{
 		}
 		this.bikes.add(bike);
 	}
+	//Enlève un vélo d'une Station
 	public void removeBike(Bike bike) {
 		this.bikes.remove(bike);
 	}
+	//Vérifie si un certain vélo est dans une certaine Station
 	public boolean containsBike(Bike bike) {
 		return this.bikes.contains(bike);
 	}
