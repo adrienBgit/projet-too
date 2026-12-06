@@ -23,11 +23,25 @@ public class Main {
         campusNord.addBike(b104);
         System.out.println("Vélo B-104 ajouté à la station CampusNord");
         //5
-        Rental rental = service.rentBike(alice, b104, campusNord, LocalDateTime.of(2026,12,6,9,0));
+        LocalDateTime start = LocalDateTime.of(2026,12,6,9,0);
+        Rental rental = service.rentBike(alice, b104, campusNord, start);
         System.out.println("Alice Emprunte le vélo B-104 au CampusNord le 6 décembre 2026 à 9h00");
         //6
         System.out.println("Le vélo B-104 est-il toujours présent dans le Campus Nord? : " + campusNord.containsBike(b104));
-
-
+        //7
+        LocalDateTime end = LocalDateTime.of(2026,12,9,11,30);
+        service.returnBike(rental, bibliotheque, end);
+        System.out.println("Alice Retourne le vélo B-104 à la Bibliothèque le 9 décembre 2026 à 11h30");
+        //8
+        System.out.println("La location du vélo B-104 est-elle encore active? : " + rental.isActive());
+        System.out.println("Le vélo est bien présent à la bibliothèque? : " + bibliotheque.containsBike(b104));
+    
+    
+    
+    
+    
+    
+    
+    
     }
 }
