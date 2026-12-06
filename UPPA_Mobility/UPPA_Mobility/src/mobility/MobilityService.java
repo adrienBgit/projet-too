@@ -24,9 +24,11 @@ public class MobilityService{
         if(rental == null || station == null || returnTime == null){
             throw new IllegalArgumentException("Parametres invalides");
         }
-        
         if(!rental.isActive()){
             throw new IllegalStateException("Location pas active");
+        }
+        if(station.isFull()){
+            throw new IllegalStateException("La station d'arrivée est déjà pleine");
         }
         if(returnTime.isBefore(rental.getStartTime())){
             throw new IllegalArgumentException("L'heure de retour ne peut pas être antérieure à l'heure de début");
