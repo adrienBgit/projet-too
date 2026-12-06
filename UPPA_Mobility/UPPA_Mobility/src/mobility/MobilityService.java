@@ -11,7 +11,7 @@ public class MobilityService{
         if(!bike.isAvailable()){
             throw new IllegalStateException("Bike is not available");
         }
-        if(!station.containtsBike(bike)){
+        if(!station.containsBike(bike)){
             throw new IllegalArgumentException("Bike does not belong to this station");
         }
         station.removeBike(bike);

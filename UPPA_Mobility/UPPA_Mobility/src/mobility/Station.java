@@ -41,7 +41,7 @@ public class Station{
 	public void removeBike(Bike bike) {
 		this.bikes.remove(bike);
 	}
-	public boolean containtsBike(Bike bike) {
+	public boolean containsBike(Bike bike) {
 		return this.bikes.contains(bike);
 	}
 }
