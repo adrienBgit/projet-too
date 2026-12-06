@@ -16,7 +16,8 @@ public class Main {
         //2
         User Alice = new User("U-1","Alice");
 
-        
+        //3
+        Bike B104 = new Bike("B-104",true);
 
 
 
