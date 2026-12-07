@@ -55,7 +55,7 @@ public class MobilityServiceTest {
         assertNotNull(rental1);
         assertTrue(rental1.isActive());
         assertEquals(alice, rental1.getUser());
-        assertEquals(eb201,rental1.getBike());
+        assertEquals(eb201, rental1.getBike());
 
         //le vélo n’est plus dans la station de départ
         assertFalse(campusNord.containsBike(eb201));
@@ -73,6 +73,24 @@ public class MobilityServiceTest {
 
     @Test
     void testReturnBike() {
+        User alice = new User("U-1", "Alice");
+        Station bibliotheque = new Station("bibliothèque", 5);
+        Bike eb201 = new ElectricBike("EB-201", 50);
+        bibliotheque.addBike(eb201);
+       //créer une date à partir de la date actuelle
+        LocalDateTime start1 = LocalDateTime.now();
+        MobilityService service = new MobilityService();
+        Rental rental1 = service.rentBike(alice, eb201, bibliotheque, start1);
+        //rajouter 1 jour à la date d'emprunt (donc la date de début)
+        LocalDateTime end1 = start1.plusDays(1);
+        service.returnBike(rental1, bibliotheque, end1);
 
+        //La location n'est plus active
+        assertFalse(rental1.isActive());
+        assertTrue(bibliotheque.containsBike(eb201));
+        assertTrue(eb201.canBeRented());
+
+        //la date de fin correspond à la date fournie
+        assertEquals(end1, rental1.getReturnTime());
     }
 }
