@@ -93,4 +93,26 @@ public class MobilityServiceTest {
         //la date de fin correspond à la date fournie
         assertEquals(end1, rental1.getReturnTime());
     }
+
+    @Test
+    void testBatterieInsuffisante() {
+        User alice = new User("U-1", "Alice");
+        Station bibliotheque = new Station("bibliothèque", 5);
+        Bike eb201 = new ElectricBike("EB-201", 5);
+        bibliotheque.addBike(eb201);
+       //créer une date à partir de la date actuelle
+        LocalDateTime start1 = LocalDateTime.now();
+        MobilityService service = new MobilityService();
+        
+        // () -> créer un lambda car on ne veut pas que un rental soit créer
+        assertThrows(IllegalStateException.class, () -> service.rentBike(alice, eb201, bibliotheque, start1));
+
+        /* à finir :
+        
+                Vérifiez que :
+        — le vélo reste dans sa station ;
+        — il conserve son état de disponibilité ;
+        — aucune nouvelle location active n’est créée. */
+
+    }
 }
