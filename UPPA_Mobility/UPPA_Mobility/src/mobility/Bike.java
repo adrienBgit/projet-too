@@ -9,6 +9,7 @@ public class Bike{
 	public Bike(String id_Bike, Boolean Dispo){
 		this.id_Bike = id_Bike;
 		this.Dispo = Dispo;
+		
 	}
 
 	//Getter
@@ -20,9 +21,14 @@ public class Bike{
 		return this.Dispo;
 	}
 
+
 	//Setter
 	public void setAvailable(boolean available) {
         this.Dispo = available;
     }
 
+	//Methodes
+	public boolean canBeRented() {
+    	return isAvailable();
+	}
 }

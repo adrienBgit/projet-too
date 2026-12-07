@@ -1,5 +1,8 @@
 import java.time.LocalDateTime;
+import java.util.List;
+
 import mobility.Bike;
+import mobility.ElectricBike;
 import mobility.MobilityService;
 import mobility.Rental;
 import mobility.Station;
@@ -38,7 +41,7 @@ public class Main {
         System.out.println("La location du vélo B-104 est-elle encore active? : " + rental.isActive());
         System.out.println("Le vélo est bien présent à la bibliothèque? : " + bibliotheque.containsBike(b104));
     
-        */
+        
     
         // ETAPE 7
 
@@ -121,7 +124,19 @@ public class Main {
             System.out.println("La location est-elle encore active? : " + rental2.isActive());
             System.out.println("Le vélo a t'il été ajouté dans la Station campusSud : " + campusSud.containsBike(b2));
         }
+        */
 
+
+        //TP2 
+        Bike b1 = new Bike("B-104",true);
+        Bike b2 = new ElectricBike("EB-201", 50);
+        Bike b3 = new ElectricBike("EB-202", 5);
+        
+        //liste de vélo et vélo electrique 
+        List<Bike> bikes = List.of(b1, b2, b3);
+        for (Bike b : bikes) {
+            System.out.println(b.getId() + " : " + b.canBeRented());
+        }
 
 
 

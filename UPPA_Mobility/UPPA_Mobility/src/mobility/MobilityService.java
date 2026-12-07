@@ -11,8 +11,8 @@ public class MobilityService{
         if(user == null || bike == null || station == null || startTime == null){
             throw new IllegalArgumentException("Tous les paramètres doivent être fournis");
         }
-        if(!bike.isAvailable()){
-            throw new IllegalStateException("Bike is not available");
+        if(!bike.canBeRented()){
+            throw new IllegalStateException("Bike cannot be rented");
         }
         if(!station.containsBike(bike)){
             throw new IllegalArgumentException("Bike does not belong to this station");
