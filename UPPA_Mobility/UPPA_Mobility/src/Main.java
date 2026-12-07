@@ -147,7 +147,7 @@ public class Main {
         System.out.println("Création de l'utilisateur Bob");
 
         //liste de vélo et vélo electrique test la disponibilité 
-        List<Bike> bikes = List.of(b1, b2, b3, b4);
+        List<Bike> bikes = List.of(b1, b2, b3, b4); //faire liste de la station avec les vélos dans cette meme station !!!! CORRIGE !!!!
         for (Bike b : bikes) {
             System.out.println(b.getId() + " : " + b.canBeRented());
         }
