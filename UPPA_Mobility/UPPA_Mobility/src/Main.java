@@ -172,6 +172,24 @@ public class Main {
 
         }
 
+        //7.4
+
+        campusNord.addBike(b2);
+        System.out.println("Vélo EB-201 ajouté à la station CampusNord");
+        LocalDateTime start2 = LocalDateTime.of(2026,12,07,3,28);
+        Rental rental2 = service.rentBike(alice, b2, campusNord, start2);
+        Rental rental3 = null;
+
+        try{
+            rental3 = service.rentBike(bob, b2, campusNord, start2);
+            System.out.println("ERREUR DU TEST 7.4 ");
+        }
+        catch(IllegalStateException e){
+            System.out.println("7.4 refusé : " + e.getMessage());
+            System.out.println("Le vélo a t il quand même créé ? " + (rental3 != null));
+        }
+
+
 
 
 
