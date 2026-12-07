@@ -1,4 +1,5 @@
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import mobility.Bike;
@@ -146,12 +147,19 @@ public class Main {
         User bob = new User("U-2","Bob");
         System.out.println("Création de l'utilisateur Bob");
 
+
+        
         //liste de vélo et vélo electrique test la disponibilité 
+        
+
         List<Bike> bikes = List.of(b1, b2, b3, b4); //faire liste de la station avec les vélos dans cette meme station !!!! CORRIGE !!!!
         for (Bike b : bikes) {
             System.out.println(b.getId() + " : " + b.canBeRented());
         }
-        
+       //FAUX
+
+
+
         // 7.3 TP2
 
         campusNord.addBike(b3);

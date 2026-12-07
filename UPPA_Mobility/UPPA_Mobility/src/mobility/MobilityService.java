@@ -25,6 +25,7 @@ public class MobilityService{
 
     //Rends un vélo dans une station et enregistre l'heure de retour
     public void returnBike(Rental rental, Station station, LocalDateTime returnTime){
+        
         if(rental == null || station == null || returnTime == null){
             throw new IllegalArgumentException("Parametres invalides"); 
         }
@@ -42,5 +43,4 @@ public class MobilityService{
         station.addBike(rental.getBike());
         rental.getBike().setAvailable(true);
     }
-
 }
