@@ -37,7 +37,35 @@ public class MobilityServiceTest {
 
     @Test
     void testRentElectricBike() {
-        
+        User alice = new User("U-1", "Alice");
+        Station campusNord = new Station("CampusNord", 5);
+        Bike eb201 = new ElectricBike("EB-201", 50);
+        Bike b104 = new Bike("B-104", true);
+        campusNord.addBike(eb201);
+        campusNord.addBike(b104);
+        LocalDateTime start1 = LocalDateTime.now();
+        MobilityService service = new MobilityService();
+        Rental rental1 = service.rentBike(alice, eb201, campusNord, start1);
+
+
+        // même test que pour le vélo classique
+
+
+        // une location active est créée pour Alice et B-104
+        assertNotNull(rental1);
+        assertTrue(rental1.isActive());
+        assertEquals(alice, rental1.getUser());
+        assertEquals(b104,rental1.getBike());
+
+        //le vélo n’est plus dans la station de départ
+        assertFalse(campusNord.containsBike(b104));
+
+        //le vélo est indisponible
+        assertFalse(b104.isAvailable());
+
+        //les autres vélos présents dans la station ne sont pas modifiés.
+        assertTrue(b104.isAvailable());
+        assertTrue(b104.canBeRented());
     }
 
 
