@@ -1,0 +1,50 @@
+package mobility;
+
+import java.time.LocalDateTime;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class MobilityServiceTest {
+    @Test
+    void testRentBike() {
+        User alice = new User("U-1", "Alice");
+        Station campusNord = new Station("CampusNord", 5);
+        Bike b104 = new Bike("B-104", true);
+        Bike b105 = new Bike("B-105", true);
+        campusNord.addBike(b104);
+        campusNord.addBike(b105);
+        LocalDateTime start1 = LocalDateTime.now();
+        MobilityService service = new MobilityService();
+        Rental rental1 = service.rentBike(alice, b104, campusNord, start1);
+
+
+        // une location active est créée pour Alice et B-104
+        assertNotNull(rental1);
+        assertTrue(rental1.isActive());
+        assertEquals(alice, rental1.getUser());
+        assertEquals(b104,rental1.getBike());
+
+        //le vélo n’est plus dans la station de départ
+        assertFalse(campusNord.containsBike(b104));
+
+        //le vélo est indisponible
+        assertFalse(b104.isAvailable());
+
+        //les autres vélos présents dans la station ne sont pas modifiés.
+        assertTrue(b105.isAvailable());
+        assertTrue(b105.canBeRented());
+    }
+
+    @Test
+    void testRentElectricBike() {
+        
+    }
+
+
+
+
+    @Test
+    void testReturnBike() {
+
+    }
+}
