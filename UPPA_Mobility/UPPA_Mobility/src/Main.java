@@ -128,22 +128,49 @@ public class Main {
 
 
         //TP2 
+        //Etape 5 TP2
         Bike b1 = new Bike("B-104",true);
         Bike b2 = new ElectricBike("EB-201", 50);
         Bike b3 = new ElectricBike("EB-202", 5);
+        Bike b4 = new ElectricBike("EB-203", 10);
         
-        //liste de vélo et vélo electrique 
-        List<Bike> bikes = List.of(b1, b2, b3);
+        //Etape 7.2 TP2
+        //test E-velo 50% et 10%
+        Station campusNord = new Station("CampusNord", 20);
+        Station bibliotheque = new Station("Bibliothèque",20);
+        System.out.println("Création des Stations CampusNord et Bibliothèque");
+
+        User alice = new User("U-1","Alice");
+        System.out.println("Création de l'utilisateur Alice");
+
+        User bob = new User("U-2","Bob");
+        System.out.println("Création de l'utilisateur Bob");
+
+        //liste de vélo et vélo electrique test la disponibilité 
+        List<Bike> bikes = List.of(b1, b2, b3, b4);
         for (Bike b : bikes) {
             System.out.println(b.getId() + " : " + b.canBeRented());
         }
+        
+        // 7.3 TP2
 
+        campusNord.addBike(b3);
+        System.out.println("Vélo EB-202 ajouté à la station CampusNord");
 
+        LocalDateTime start1 = LocalDateTime.of(2026,12,07,3,28);
+        Rental rental1 = null;
+        try{
+            rental1 = service.rentBike(alice, b3, campusNord, start1);
+            System.out.println("ERREUR DU TEST 7.3");
 
+        }
+        catch(IllegalStateException e){
+            System.out.println("7.3 refusé : " + e.getMessage());
+            System.out.println("Location active : " + (rental1 != null));
+            System.out.println("Le velo reste dans la station : " + campusNord.containsBike(b3));
+            System.out.println("Le velo est il disponible : " + b3.isAvailable());
 
-
-
-
+        }
 
 
 
