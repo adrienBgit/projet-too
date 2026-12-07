@@ -26,7 +26,7 @@ public class MobilityService{
     //Rends un vélo dans une station et enregistre l'heure de retour
     public void returnBike(Rental rental, Station station, LocalDateTime returnTime){
         if(rental == null || station == null || returnTime == null){
-            throw new IllegalArgumentException("Parametres invalides");
+            throw new IllegalArgumentException("Parametres invalides"); 
         }
         if(!rental.isActive()){
             throw new IllegalStateException("Location pas active");
