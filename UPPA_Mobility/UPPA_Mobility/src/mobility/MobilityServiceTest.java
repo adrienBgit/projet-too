@@ -55,13 +55,13 @@ public class MobilityServiceTest {
         assertNotNull(rental1);
         assertTrue(rental1.isActive());
         assertEquals(alice, rental1.getUser());
-        assertEquals(b104,rental1.getBike());
+        assertEquals(eb201,rental1.getBike());
 
         //le vélo n’est plus dans la station de départ
-        assertFalse(campusNord.containsBike(b104));
+        assertFalse(campusNord.containsBike(eb201));
 
         //le vélo est indisponible
-        assertFalse(b104.isAvailable());
+        assertFalse(eb201.isAvailable());
 
         //les autres vélos présents dans la station ne sont pas modifiés.
         assertTrue(b104.isAvailable());
