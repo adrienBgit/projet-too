@@ -94,6 +94,7 @@ public class MobilityServiceTest {
         assertEquals(end1, rental1.getReturnTime());
     }
 
+        /* TEST A METTRE DANS MOBILITY OU ELECTRIC BIKE? */
     @Test
     void testBatterieInsuffisante() {
         User alice = new User("U-1", "Alice");
@@ -125,6 +126,29 @@ public class MobilityServiceTest {
         assertThrows(IllegalStateException.class, () -> service.rentBike(bob, eb201, bibliotheque, start2));
 
         //demander prof si besoin de plus de test pour la question 4.2
+        assertTrue(rental1.isActive());
+    }
+
+    @Test
+    void testReturnStationPleine() {
+        User alice = new User("U-1", "Alice");
+        Station bibliotheque = new Station("bibliothèque", 1);
+        Station campusNord = new Station("CampusNord", 1);
+        Bike eb201 = new ElectricBike("EB-201", 50);
+        Bike eb202 = new ElectricBike("EB-202", 50);
+        bibliotheque.addBike(eb201);
+        campusNord.addBike(eb202);
+        LocalDateTime start1 = LocalDateTime.now();
+        LocalDateTime endtime1 = start1.plusDays(3);
+        MobilityService service = new MobilityService();
+        
+        Rental rental1 = service.rentBike(alice, eb201, bibliotheque, start1);
+        assertThrows(IllegalStateException.class, () -> service.returnBike(rental1, campusNord, endtime1));
+        
+        //pas bon mais dans l'esprit
+        assertTrue(campusNord.getCapacity() == 1);
+        
+        //demander prof si besoin de plus de test pour la question 4.3
         assertTrue(rental1.isActive());
     }
 }
