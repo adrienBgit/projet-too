@@ -109,4 +109,22 @@ public class MobilityServiceTest {
         assertTrue(eb201.isAvailable());
         assertFalse(eb201.canBeRented());
     }
+
+        @Test
+    void test2emeEmpruntMemeElecBike() {
+        User alice = new User("U-1", "Alice");
+        User bob = new User("U-2", "Bob");
+        Station bibliotheque = new Station("bibliothèque", 5);
+        Bike eb201 = new ElectricBike("EB-201", 50);
+        bibliotheque.addBike(eb201);
+        LocalDateTime start1 = LocalDateTime.now();
+        LocalDateTime start2 = start1.plusHours(1);
+        MobilityService service = new MobilityService();
+        
+        Rental rental1 = service.rentBike(alice, eb201, bibliotheque, start1);
+        assertThrows(IllegalStateException.class, () -> service.rentBike(bob, eb201, bibliotheque, start2));
+
+        //demander prof si besoin de plus de test pour la question 4.2
+        assertTrue(rental1.isActive());
+    }
 }
