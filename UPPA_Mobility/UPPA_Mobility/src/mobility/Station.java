@@ -6,7 +6,7 @@ import java.util.List;
 public class Station{
 	private String NomStation;
 	private int CapaciteMax;
-	private List<Bike> bikes;
+	private List<Bike> bikes = new ArrayList<>();
 
 	//Constructeur
 	public Station(String NomStation, int CapaciteMax){
@@ -24,6 +24,9 @@ public class Station{
 		return this.CapaciteMax;
 	}
 	
+	public List<Bike> getListeBike() {
+		return List.copyOf(bikes);
+	}
 	//Méthodes
 
 	//vérifie si la Station est pleine
