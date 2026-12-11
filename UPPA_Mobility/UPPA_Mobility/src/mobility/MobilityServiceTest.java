@@ -2,9 +2,20 @@ package mobility;
 
 import java.time.LocalDateTime;
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class MobilityServiceTest {
+    
+    // à faire si possible pour réorganiser le code
+    /*@BeforeEach
+    void setup() {
+
+    }*/
+    
+    
+    
     @Test
     void testRentBike() {
         User alice = new User("U-1", "Alice");
