@@ -2,6 +2,9 @@ package mobility;
 
 import java.time.LocalDateTime;
 
+import mobility.mobility_errors.RentalRejectedException;
+import mobility.mobility_errors.StationFullException;
+
 public class MobilityService{
 
     //Méthodes
@@ -12,7 +15,7 @@ public class MobilityService{
             throw new IllegalArgumentException("Tous les paramètres doivent être fournis");
         }
         if(!bike.canBeRented()){
-            throw new IllegalStateException("Bike cannot be rented");
+            throw new RentalRejectedException("Bike cannot be rented");
         }
         if(!station.containsBike(bike)){
             throw new IllegalArgumentException("Bike does not belong to this station");
@@ -33,7 +36,7 @@ public class MobilityService{
             throw new IllegalStateException("Location pas active");
         }
         if(station.isFull()){
-            throw new IllegalStateException("La station d'arrivée est déjà pleine");
+            throw new StationFullException("La station d'arrivée est déjà pleine");
         }
         if(returnTime.isBefore(rental.getStartTime())){
             throw new IllegalArgumentException("L'heure de retour ne peut pas être antérieure à l'heure de début");
