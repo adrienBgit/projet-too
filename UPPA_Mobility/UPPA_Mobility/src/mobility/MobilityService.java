@@ -2,6 +2,7 @@ package mobility;
 
 import java.time.LocalDateTime;
 
+import mobility.mobility_errors.RentalProcessingException;
 import mobility.mobility_errors.RentalRejectedException;
 import mobility.mobility_errors.StationFullException;
 
@@ -23,6 +24,9 @@ public class MobilityService{
         station.removeBike(bike);
         bike.setAvailable(false);
 
+        if(!station.containsBike(bike) && !bike.isAvailable()) {
+            throw new RentalProcessingException("Erreur technique inattendue du traitement", null);
+        }
         return new Rental(user, bike, startTime);
     }
 
