@@ -24,7 +24,7 @@ public class MobilityService{
         station.removeBike(bike);
         bike.setAvailable(false);
 
-        if(!station.containsBike(bike) && !bike.isAvailable()) {
+        if(station.containsBike(bike) && bike.isAvailable()) {
             throw new RentalProcessingException("Erreur technique inattendue du traitement", null);
         }
         return new Rental(user, bike, startTime);
