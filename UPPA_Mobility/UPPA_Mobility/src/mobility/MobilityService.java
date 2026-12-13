@@ -1,13 +1,15 @@
 package mobility;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 import mobility.mobility_errors.RentalProcessingException;
 import mobility.mobility_errors.RentalRejectedException;
 import mobility.mobility_errors.StationFullException;
 
 public class MobilityService{
-
+    private List<Rental> ListeRentals = new ArrayList<>();
     //Méthodes
 
     //Emprunte un vélo dans sa station et enregistre l'heure de l'emprunt
@@ -21,13 +23,20 @@ public class MobilityService{
         if(!station.containsBike(bike)){
             throw new IllegalArgumentException("Bike does not belong to this station");
         }
+        for(Rental r : ListeRentals) {
+            if(r.isActive() && r.getBike() == bike) {
+                throw new RentalRejectedException("Le vélo à déjà une location active");
+            }
+        }
         station.removeBike(bike);
         bike.setAvailable(false);
 
         if(station.containsBike(bike) && bike.isAvailable()) {
             throw new RentalProcessingException("Erreur technique inattendue du traitement", null);
         }
-        return new Rental(user, bike, startTime);
+        Rental rental = new Rental(user, bike, startTime);
+        ListeRentals.add(rental);
+        return rental;
     }
 
     //Rends un vélo dans une station et enregistre l'heure de retour
