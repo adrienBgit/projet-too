@@ -59,6 +59,7 @@ public class MobilityService{
                 try {
                     logger.logError("- Le vélo " + bike.getId() + " est déjà loué");
                 }catch (IOException e) {
+
                     System.err.println("Erreur" + e.getMessage());
                 }
                 throw new RentalRejectedException("Le vélo à déjà une location active");
@@ -69,12 +70,18 @@ public class MobilityService{
             station.removeBike(bike);
              bike.setAvailable(false);
         }
-        catch (RuntimeException e) {
+        catch (RuntimeException re) {
             if(!station.containsBike(bike)) {
                 station.addBike(bike);
             }
             bike.setAvailable(true);
-            throw new RentalProcessingException("Erreur technique lors de la location", e);
+            try {
+                logger.logError("- Erreur technique lors de la location du vélo " + bike.getId());
+            } 
+            catch (IOException e) {
+             System.err.println("Erreur log : " + e.getMessage());
+            }
+            throw new RentalProcessingException("Erreur technique lors de la location", re);
         }
 
         Rental rental = new Rental(user, bike, startTime);
@@ -116,7 +123,7 @@ public class MobilityService{
         }
         if(returnTime.isBefore(rental.getStartTime())){
             try{
-                logger.logError("- L'heure de retour est précède l'heure d'arrivée");
+                logger.logError("- L'heure de retour précède l'heure d'arrivée");
             }catch(IOException e){
                 System.out.println("Erreur" + e.getMessage());
             }
