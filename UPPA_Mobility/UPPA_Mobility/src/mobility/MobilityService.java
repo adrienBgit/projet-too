@@ -28,12 +28,19 @@ public class MobilityService{
                 throw new RentalRejectedException("Le vélo à déjà une location active");
             }
         }
-        station.removeBike(bike);
-        bike.setAvailable(false);
 
-        if(station.containsBike(bike) && bike.isAvailable()) {
-            throw new RentalProcessingException("Erreur technique inattendue du traitement", null);
+        try {
+            station.removeBike(bike);
+             bike.setAvailable(false);
         }
+        catch (RuntimeException e) {
+            if(!station.containsBike(bike)) {
+                station.addBike(bike);
+            }
+            bike.setAvailable(true);
+            throw new RentalProcessingException("Erreur technique lors de la location", e);
+        }
+
         Rental rental = new Rental(user, bike, startTime);
         ListeRentals.add(rental);
         return rental;
