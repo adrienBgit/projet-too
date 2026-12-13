@@ -1,10 +1,14 @@
 package mobility;
 
 import java.time.LocalDateTime;
+
+import static org.junit.Assert.assertFalse;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import mobility.mobility_errors.RentalRejectedException;
 
 public class MobilityServiceTest {
     
@@ -162,5 +166,25 @@ public class MobilityServiceTest {
         
         assertTrue(rental1.isActive());
         assertFalse(eb201.isAvailable());
+    }
+
+    @Test
+    void testRentBikeLocDejaActive() {
+        User alice = new User("U-1", "Alice");
+        User bob = new User("U-2", "Bob");
+        Station bibliotheque = new Station("bibliothèque", 1);
+        Bike eb201 = new ElectricBike("EB-201", 50);
+        bibliotheque.addBike(eb201);
+        LocalDateTime start1 = LocalDateTime.now();
+        LocalDateTime start2 = start1.plusMinutes(5);
+        MobilityService service = new MobilityService();
+
+        Rental rental1 = service.rentBike(alice, eb201, bibliotheque, start1);
+        bibliotheque.addBike(eb201);
+        eb201.setAvailable(true);
+        assertTrue(eb201.isAvailable());
+        assertTrue(bibliotheque.containsBike(eb201));
+        assertTrue(rental1.isActive());
+        assertThrows(RentalRejectedException.class, () -> service.rentBike(bob, eb201, bibliotheque, start2));
     }
 }
