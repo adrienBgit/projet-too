@@ -1,5 +1,6 @@
 package mobility;
 
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,24 +8,59 @@ import java.util.List;
 import mobility.mobility_errors.RentalProcessingException;
 import mobility.mobility_errors.RentalRejectedException;
 import mobility.mobility_errors.StationFullException;
+import mobility.logging.EventLogger;
+import mobility.logging.FileEventLogger;
+import java.io.IOException;
+
 
 public class MobilityService{
     private List<Rental> ListeRentals = new ArrayList<>();
+    private final EventLogger logger;
+
+    //Constructeurs 
+    public MobilityService(EventLogger logger){
+        this.logger = logger;
+    }
+
+    public MobilityService(){
+        this(new FileEventLogger(java.nio.file.Path.of("event.log")));
+    }
+
     //Méthodes
 
     //Emprunte un vélo dans sa station et enregistre l'heure de l'emprunt
     public Rental rentBike(User user, Bike bike, Station station, LocalDateTime startTime){
         if(user == null || bike == null || station == null || startTime == null){
+            try{
+                logger.logError("erreur : Parametre nul");
+            }catch(IOException e){
+                System.out.println("Erreur paramettre nul" + e.getMessage());
+            }
             throw new IllegalArgumentException("Tous les paramètres doivent être fournis");
         }
         if(!bike.canBeRented()){
+            try{
+                logger.logError("erreur : velo indisponible");
+            }catch(IOException e){
+                System.out.println("Erreur" + e.getMessage());
+            }
             throw new RentalRejectedException("Bike cannot be rented");
         }
         if(!station.containsBike(bike)){
+            try{
+                logger.logError("erreur : velo pas dans la station");
+            }catch(IOException e){
+                System.out.println("Erreur" + e.getMessage());
+            }
             throw new IllegalArgumentException("Bike does not belong to this station");
         }
         for(Rental r : ListeRentals) {
             if(r.isActive() && r.getBike() == bike) {
+                try {
+                    logger.logError("erreur : velo deja loue");
+                }catch (IOException e) {
+                    System.err.println("Erreur" + e.getMessage());
+                }
                 throw new RentalRejectedException("Le vélo à déjà une location active");
             }
         }
@@ -43,6 +79,11 @@ public class MobilityService{
 
         Rental rental = new Rental(user, bike, startTime);
         ListeRentals.add(rental);
+         try{
+            logger.logInfo("Info : emprunt possible ");
+        }catch(IOException e){
+            System.out.println("Erreur" + e.getMessage());
+        }
         return rental;
     }
 
@@ -50,20 +91,45 @@ public class MobilityService{
     public void returnBike(Rental rental, Station station, LocalDateTime returnTime){
         
         if(rental == null || station == null || returnTime == null){
+            try{
+                logger.logError("Retour refusé : Parametre nul");
+            }catch(IOException e){
+                System.out.println("Erreur retour velo" + e.getMessage());
+            }
             throw new IllegalArgumentException("Parametres invalides"); 
         }
         if(!rental.isActive()){
+            try{
+                logger.logError("erreur : velo inactif ");
+            }catch(IOException e){
+                System.out.println("Erreur" + e.getMessage());
+            }
             throw new IllegalStateException("Location pas active");
         }
         if(station.isFull()){
+            try{
+                logger.logError("erreur : station pleine");
+            }catch(IOException e){
+                System.out.println("Erreur" + e.getMessage());
+            }
             throw new StationFullException("La station d'arrivée est déjà pleine");
         }
         if(returnTime.isBefore(rental.getStartTime())){
+            try{
+                logger.logError("erreur: heure retour");
+            }catch(IOException e){
+                System.out.println("Erreur" + e.getMessage());
+            }
             throw new IllegalArgumentException("L'heure de retour ne peut pas être antérieure à l'heure de début");
         }
 
         rental.finish(returnTime);
         station.addBike(rental.getBike());
         rental.getBike().setAvailable(true);
+        try{
+            logger.logInfo("Info : velo disponible ");
+        }catch(IOException e){
+            System.out.println("Erreur" + e.getMessage());
+        }
     }
 }
