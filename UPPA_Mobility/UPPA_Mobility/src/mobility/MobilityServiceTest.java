@@ -9,6 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import mobility.mobility_errors.RentalRejectedException;
+import mobility.mobility_errors.StationFullException;
 
 public class MobilityServiceTest {
     
@@ -120,7 +121,7 @@ public class MobilityServiceTest {
         MobilityService service = new MobilityService();
         
         // () -> créer un lambda car on ne veut pas que un rental soit créer
-        assertThrows(IllegalStateException.class, () -> service.rentBike(alice, eb201, bibliotheque, start1));
+        assertThrows(RentalRejectedException.class, () -> service.rentBike(alice, eb201, bibliotheque, start1));
         assertTrue(bibliotheque.containsBike(eb201));
         assertTrue(eb201.isAvailable());
         assertFalse(eb201.canBeRented());
@@ -161,7 +162,7 @@ public class MobilityServiceTest {
         MobilityService service = new MobilityService();
 
         Rental rental1 = service.rentBike(alice, eb201, bibliotheque, start1);
-        assertThrows(IllegalStateException.class, () -> service.returnBike(rental1, campusNord, endtime1));
+        assertThrows(StationFullException.class, () -> service.returnBike(rental1, campusNord, endtime1));
         assertTrue(campusNord.getListeBike().size() == campusNord.getCapacity());
         
         assertTrue(rental1.isActive());
