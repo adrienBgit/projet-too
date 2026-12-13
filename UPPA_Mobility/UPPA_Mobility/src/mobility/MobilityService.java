@@ -23,7 +23,7 @@ public class MobilityService{
     }
 
     public MobilityService(){
-        this(new FileEventLogger(java.nio.file.Path.of("event.log")));
+        this(new FileEventLogger(java.nio.file.Path.of("mobility.log")));
     }
 
     //Méthodes
@@ -32,15 +32,15 @@ public class MobilityService{
     public Rental rentBike(User user, Bike bike, Station station, LocalDateTime startTime){
         if(user == null || bike == null || station == null || startTime == null){
             try{
-                logger.logError("erreur : Parametre nul");
+                logger.logError("- Parametre nul");
             }catch(IOException e){
-                System.out.println("Erreur paramettre nul" + e.getMessage());
+                System.out.println("Erreur parametre nul" + e.getMessage());
             }
             throw new IllegalArgumentException("Tous les paramètres doivent être fournis");
         }
         if(!bike.canBeRented()){
             try{
-                logger.logError("erreur : velo indisponible");
+                logger.logError("- Le vélo " + bike.getId() + " est indisponible");
             }catch(IOException e){
                 System.out.println("Erreur" + e.getMessage());
             }
@@ -48,7 +48,7 @@ public class MobilityService{
         }
         if(!station.containsBike(bike)){
             try{
-                logger.logError("erreur : velo pas dans la station");
+                logger.logError("- Le vélo " + bike.getId() + " n'est pas dans la station");
             }catch(IOException e){
                 System.out.println("Erreur" + e.getMessage());
             }
@@ -57,7 +57,7 @@ public class MobilityService{
         for(Rental r : ListeRentals) {
             if(r.isActive() && r.getBike() == bike) {
                 try {
-                    logger.logError("erreur : velo deja loue");
+                    logger.logError("- Le vélo " + bike.getId() + " est déjà loué");
                 }catch (IOException e) {
                     System.err.println("Erreur" + e.getMessage());
                 }
@@ -80,7 +80,7 @@ public class MobilityService{
         Rental rental = new Rental(user, bike, startTime);
         ListeRentals.add(rental);
          try{
-            logger.logInfo("Info : emprunt possible ");
+            logger.logInfo("- Emprunt accepté: " + bike.getId());
         }catch(IOException e){
             System.out.println("Erreur" + e.getMessage());
         }
@@ -92,7 +92,7 @@ public class MobilityService{
         
         if(rental == null || station == null || returnTime == null){
             try{
-                logger.logError("Retour refusé : Parametre nul");
+                logger.logError("- Retour refusé : Parametre nul");
             }catch(IOException e){
                 System.out.println("Erreur retour velo" + e.getMessage());
             }
@@ -100,7 +100,7 @@ public class MobilityService{
         }
         if(!rental.isActive()){
             try{
-                logger.logError("erreur : velo inactif ");
+                logger.logError("- Le vélo " + rental.getBike().getId() + " est inactif ");
             }catch(IOException e){
                 System.out.println("Erreur" + e.getMessage());
             }
@@ -108,7 +108,7 @@ public class MobilityService{
         }
         if(station.isFull()){
             try{
-                logger.logError("erreur : station pleine");
+                logger.logError("- La station d'arrivée est déjà pleine");
             }catch(IOException e){
                 System.out.println("Erreur" + e.getMessage());
             }
@@ -116,7 +116,7 @@ public class MobilityService{
         }
         if(returnTime.isBefore(rental.getStartTime())){
             try{
-                logger.logError("erreur: heure retour");
+                logger.logError("- L'heure de retour est précède l'heure d'arrivée");
             }catch(IOException e){
                 System.out.println("Erreur" + e.getMessage());
             }
@@ -127,7 +127,7 @@ public class MobilityService{
         station.addBike(rental.getBike());
         rental.getBike().setAvailable(true);
         try{
-            logger.logInfo("Info : velo disponible ");
+            logger.logInfo("- Retour accepté : " + rental.getBike().getId());
         }catch(IOException e){
             System.out.println("Erreur" + e.getMessage());
         }
