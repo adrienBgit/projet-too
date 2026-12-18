@@ -15,7 +15,7 @@ public class ElectricBike extends Bike { // extends pour l'heritage
 
     //Methodes
     @Override
-    public boolean canBeRented() {
-        return super.canBeRented() && batteryLevel >= 10;
+    protected  boolean canBeRentedSpecific() {
+        return super.canBeRentedSpecific() && batteryLevel >= 10;
     }
 }
