@@ -1,0 +1,16 @@
+package mobility.observer;
+import mobility.Rental;
+
+public class RentalAffichageObserver implements RentalObserver {
+    @Override
+    public void onRentalStarted(Rental rental){
+        String message = "[AFFICHAGE] - [EMPRUNT REUSSI] : " + rental.getUser().getName() + " a emprunté le vélo " + rental.getBike().getId();
+        System.out.println(message);
+    }
+
+    @Override
+    public void onRentalFinished(Rental rental){
+        String message = "[AFFICHAGE] - [RETOUR REUSSI] : " + rental.getUser().getName() + " a restitué le vélo " + rental.getBike().getId();
+        System.out.println(message);
+    }
+}
