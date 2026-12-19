@@ -1,4 +1,4 @@
-package mobility;
+package mobility.test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -9,6 +9,15 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.Test;
+
+import mobility.Bike;
+import mobility.FlatRatePricingStrategy;
+import mobility.MobilityService;
+import mobility.PerMinutePricingStrategy;
+import mobility.PricingStrategy;
+import mobility.Rental;
+import mobility.Station;
+import mobility.User;
 
 public class PricingStrategyTest {
     @Test

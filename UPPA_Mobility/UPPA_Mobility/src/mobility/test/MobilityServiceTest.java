@@ -1,4 +1,4 @@
-package mobility;
+package mobility.test;
 
 import java.time.LocalDateTime;
 
@@ -8,6 +8,12 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import mobility.Bike;
+import mobility.ElectricBike;
+import mobility.MobilityService;
+import mobility.Rental;
+import mobility.Station;
+import mobility.User;
 import mobility.mobility_errors.RentalRejectedException;
 import mobility.mobility_errors.StationFullException;
 

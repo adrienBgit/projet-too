@@ -1,6 +1,10 @@
-package mobility;
+package mobility.test;
 
 import org.junit.jupiter.api.Test;
+
+import mobility.Bike;
+import mobility.ElectricBike;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 // Faire un test
