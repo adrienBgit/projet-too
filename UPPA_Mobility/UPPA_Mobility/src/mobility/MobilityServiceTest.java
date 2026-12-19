@@ -189,7 +189,7 @@ public class MobilityServiceTest {
         assertThrows(RentalRejectedException.class, () -> service.rentBike(bob, eb201, bibliotheque, start2));
     }
 
-        @Test
+    @Test
     void EmpruntRefuse() {
         User alice = new User("U-1", "Alice");
         User bob = new User("U-2", "Bob");

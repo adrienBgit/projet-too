@@ -24,7 +24,7 @@ public class PricingStrategyTest {
         rental.finish(start.plusMinutes(10));
 
         PricingStrategy flatRate = new FlatRatePricingStrategy();
-        PricingStrategy perMinute = new PerMinutePrincingStrategy();
+        PricingStrategy perMinute = new PerMinutePricingStrategy();
 
         assertEquals(0, new BigDecimal("2.00").compareTo(flatRate.calculCost(rental)));
         assertEquals(0, new BigDecimal("0.50").compareTo(perMinute.calculCost(rental)));

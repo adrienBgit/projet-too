@@ -5,7 +5,7 @@ import java.time.Duration;
 import java.math.RoundingMode; // importe l'enm Java pour arrondir BigDecimal 
 
 
-public class PerMinutePrincingStrategy implements PricingStrategy {
+public class PerMinutePricingStrategy implements PricingStrategy {
     private static final BigDecimal RATE_PER_MINUTE = new BigDecimal("0.05");
     
     @Override

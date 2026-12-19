@@ -7,5 +7,4 @@ public interface PricingStrategy { //interface au lieu de class pour définir un
     
     BigDecimal calculCost(Rental rental);
        
-} 
-
+}
