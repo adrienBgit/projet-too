@@ -17,7 +17,7 @@ import java.io.IOException;
 public class MobilityService{
     private List<Rental> ListeRentals;
     private final EventLogger logger;
-    private List<RentalObserver> ListeObserver;
+    private final List<RentalObserver> ListeObserver;
 
     //Constructeurs 
     public MobilityService(EventLogger logger){
@@ -171,7 +171,7 @@ public class MobilityService{
             try{
                 observer.onRentalFinished(rental);
             }catch(Exception e){
-                System.out.println("Erreur dans d'un des observateurs" + e.getMessage());
+                System.out.println("Erreur dans un des observateurs" + e.getMessage());
             }
         }
     }
