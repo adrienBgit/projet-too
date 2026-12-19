@@ -11,11 +11,11 @@ public class ElectricBike extends Bike { // extends pour l'heritage
         this.batteryLevel = batteryLevel;
     }
     //getter
-    public int getBatteryLevel() { return batteryLevel; }
+    public int getBatteryLevel() { return this.batteryLevel; }
 
     //Methodes
     @Override
     protected  boolean canBeRentedSpecific() {
-        return super.canBeRentedSpecific() && batteryLevel >= 10;
+        return this.batteryLevel >= 10;
     }
 }

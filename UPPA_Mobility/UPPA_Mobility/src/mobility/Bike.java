@@ -27,15 +27,14 @@ public class Bike{
         this.Dispo = available;
     }
 
-	//Methodes 
-	public final boolean canBeRented() {
-    	if(!Boolean.TRUE.equals(isAvailable())){
-			return false;
-		}
-		return canBeRentedSpecific();
-	}
+	//Methodes
 
+	
 	protected boolean canBeRentedSpecific(){
 		return true;
+	}
+
+	public final boolean canBeRented() {
+		return  this.isAvailable() && this.canBeRentedSpecific();
 	}
 }
