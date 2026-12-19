@@ -1,7 +1,6 @@
-package mobility;
+package mobility.pricing_strategy;
 
 import mobility.Rental;
-import mobility.PricingStrategy;
 
 public class FlatRatePricingStrategy implements PricingStrategy{
     private final double PrixBase = 2.0; // Tarif forfaitaire pour la location

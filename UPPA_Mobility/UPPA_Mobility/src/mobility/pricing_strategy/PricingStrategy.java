@@ -1,4 +1,4 @@
-package mobility;
+package mobility.pricing_strategy;
 
 import mobility.Rental;
 

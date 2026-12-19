@@ -10,13 +10,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import mobility.Bike;
-import mobility.FlatRatePricingStrategy;
 import mobility.MobilityService;
-import mobility.PerMinutePricingStrategy;
-import mobility.PricingStrategy;
 import mobility.Rental;
 import mobility.Station;
 import mobility.User;
+import mobility.pricing_strategy.FlatRatePricingStrategy;
+import mobility.pricing_strategy.PerMinutePricingStrategy;
+import mobility.pricing_strategy.PricingStrategy;
 
 public class PricingStrategyTest {
 
