@@ -8,18 +8,22 @@ import java.util.List;
 import mobility.mobility_errors.RentalProcessingException;
 import mobility.mobility_errors.RentalRejectedException;
 import mobility.mobility_errors.StationFullException;
+import mobility.observer.RentalObserver;
 import mobility.logging.EventLogger;
 import mobility.logging.FileEventLogger;
 import java.io.IOException;
 
 
 public class MobilityService{
-    private List<Rental> ListeRentals = new ArrayList<>();
+    private List<Rental> ListeRentals;
     private final EventLogger logger;
+    private List<RentalObserver> ListeObserver;
 
     //Constructeurs 
     public MobilityService(EventLogger logger){
         this.logger = logger;
+        this.ListeRentals = new ArrayList<>();
+        this.ListeObserver = new ArrayList<>();
     }
 
     public MobilityService(){
@@ -54,7 +58,7 @@ public class MobilityService{
             }
             throw new IllegalArgumentException("Bike does not belong to this station");
         }
-        for(Rental r : ListeRentals) {
+        for(Rental r : this.ListeRentals) {
             if(r.isActive() && r.getBike() == bike) {
                 try {
                     logger.logError("- Le vélo " + bike.getId() + " est déjà loué");
@@ -85,12 +89,13 @@ public class MobilityService{
         }
 
         Rental rental = new Rental(user, bike, startTime);
-        ListeRentals.add(rental);
+        this.ListeRentals.add(rental);
          try{
             logger.logInfo("- Emprunt accepté: " + bike.getId());
         }catch(IOException e){
             System.out.println("Erreur" + e.getMessage());
         }
+        NotifRentalSuccess(rental);
         return rental;
     }
 
@@ -138,5 +143,37 @@ public class MobilityService{
         }catch(IOException e){
             System.out.println("Erreur" + e.getMessage());
         }
+        NotifReturnSuccess(rental);
     }
+
+    // Méthode Observer
+
+    public void addObserver(RentalObserver observer){
+        this.ListeObserver.add(observer);
+    }
+
+    public void removeObserver(RentalObserver observer){
+        this.ListeObserver.remove(observer);
+    }
+
+    public void NotifRentalSuccess(Rental rental){
+        for(RentalObserver observer : this.ListeObserver) {
+            try{
+                observer.onRentalStarted(rental);
+            }catch(Exception e){
+                System.out.println("Erreur dans d'un des observateurs" + e.getMessage());
+            }
+        }
+    }
+
+    public void NotifReturnSuccess(Rental rental){
+        for(RentalObserver observer : this.ListeObserver) {
+            try{
+                observer.onRentalFinished(rental);
+            }catch(Exception e){
+                System.out.println("Erreur dans d'un des observateurs" + e.getMessage());
+            }
+        }
+    }
+
 }
