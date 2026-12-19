@@ -1,17 +1,21 @@
 package mobility;
 
-import java.math.BigDecimal;
 import mobility.Rental;
 import mobility.PricingStrategy;
 
 public class FlatRatePricingStrategy implements PricingStrategy{
-    private static final BigDecimal FLAT_RATE = new BigDecimal("2.00");
+    private final double PrixBase = 2.0; // Tarif forfaitaire pour la location
     
     @Override
-    public BigDecimal calculCost(Rental rental){
-        if(rental == null || rental.isActive()){
+    public double calculCost(Rental rental){
+        if(rental == null){
+            throw new IllegalStateException("Location null");
+        }
+
+        if(rental.isActive()){
             throw new IllegalStateException("Location non terminée");
         }
-        return FLAT_RATE;
+
+        return PrixBase;
     }
 }
