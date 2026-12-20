@@ -16,6 +16,9 @@ import mobility.Station;
 import mobility.User;
 import mobility.mobility_errors.RentalRejectedException;
 import mobility.mobility_errors.StationFullException;
+import mobility.observer.RentalAffichageObserver;
+import mobility.observer.RentalObserver;
+import mobility.observer.RentalStatsObserver;
 
 public class MobilityServiceTest {
     
@@ -196,7 +199,7 @@ public class MobilityServiceTest {
     }
 
     @Test
-    void EmpruntRefuse() {
+    void empruntRefuse() {
         User alice = new User("U-1", "Alice");
         User bob = new User("U-2", "Bob");
         Station bibliotheque = new Station("bibliothèque", 1);
@@ -207,5 +210,108 @@ public class MobilityServiceTest {
         MobilityService service = new MobilityService();
 
         Rental rental1 = service.rentBike(alice, eb201, bibliotheque, start1);
+    }
+
+    @Test
+    void observerTest() {
+        User alice = new User("U-1", "Alice");
+        User bob = new User("U-2", "Bob");
+        Station bibliotheque = new Station("bibliothèque", 2);
+        Bike eb201 = new ElectricBike("EB-201", 50);
+        Bike eb202 = new ElectricBike("EB-202", 70);
+        bibliotheque.addBike(eb201);
+        bibliotheque.addBike(eb202);
+        LocalDateTime start1 = LocalDateTime.now();
+        LocalDateTime start2 = start1.plusMinutes(5);
+        LocalDateTime end1 = start1.plusHours(3);
+        
+        MobilityService service = new MobilityService();
+        RentalStatsObserver stats1 = new RentalStatsObserver();
+        RentalStatsObserver stats2 = new RentalStatsObserver();
+
+        RentalAffichageObserver affichage = new RentalAffichageObserver();
+        service.addObserver(affichage);
+        service.addObserver(stats1);
+
+        Rental rental1 = service.rentBike(alice, eb201, bibliotheque, start1);
+        service.addObserver(stats2);
+        Rental rental2 = service.rentBike(bob, eb202, bibliotheque, start2);
+
+        assertEquals(2, stats1.getNbRentalStarted());
+        assertEquals(1, stats2.getNbRentalStarted());
+        service.returnBike(rental1, bibliotheque, end1);
+        assertEquals(1, stats1.getNbRentalFinished());
+        assertEquals(1, stats2.getNbRentalFinished());
+    }
+
+    @Test
+    void removeObserverStopsNotifications() {
+        User alice = new User("U-1", "Alice");
+        User bob = new User("U-2", "Bob");
+        Station bibliotheque = new Station("bibliothèque", 2);
+        Station campusNord = new Station("CampusNord", 2);
+        Bike eb201 = new ElectricBike("EB-201", 50);
+        Bike eb202 = new ElectricBike("EB-202", 70);
+        bibliotheque.addBike(eb201);
+        bibliotheque.addBike(eb202);
+
+        LocalDateTime start1 = LocalDateTime.now();
+        LocalDateTime start2 = start1.plusMinutes(5);
+        LocalDateTime end1 = start1.plusHours(3);
+        LocalDateTime end2 = start2.plusHours(1);
+
+        MobilityService service = new MobilityService();
+        RentalStatsObserver stats = new RentalStatsObserver();
+        service.addObserver(stats);
+
+        Rental rental1 = service.rentBike(alice, eb201, bibliotheque, start1);
+        service.returnBike(rental1, campusNord, end1);
+        assertEquals(1, stats.getNbRentalStarted());
+        assertEquals(1, stats.getNbRentalFinished());
+
+        service.removeObserver(stats);
+
+        Rental rental2 = service.rentBike(bob, eb202, bibliotheque, start2);
+        service.returnBike(rental2, campusNord, end2);
+
+        assertEquals(1, stats.getNbRentalStarted());
+        assertEquals(1, stats.getNbRentalFinished());
+    }
+
+    @Test
+    void failingObserverDoesNotBreakServiceOrOtherObservers() {
+        User alice = new User("U-1", "Alice");
+        Station bibliotheque = new Station("bibliothèque", 2);
+        Station campusNord = new Station("CampusNord", 2);
+        Bike eb201 = new ElectricBike("EB-201", 50);
+        bibliotheque.addBike(eb201);
+
+        LocalDateTime start1 = LocalDateTime.now();
+        LocalDateTime end1 = start1.plusHours(3);
+
+        MobilityService service = new MobilityService();
+        RentalStatsObserver stats = new RentalStatsObserver();
+
+        RentalObserver observerQuiPlante = new RentalObserver() {
+            @Override
+            public void onRentalStarted(Rental rental) {
+                throw new RuntimeException("panne simulée");
+            }
+
+            @Override
+            public void onRentalFinished(Rental rental) {
+                throw new RuntimeException("panne simulée");
+            }
+        };
+
+        service.addObserver(observerQuiPlante);
+        service.addObserver(stats);
+
+        Rental rental1 = assertDoesNotThrow(() -> service.rentBike(alice, eb201, bibliotheque, start1));
+        assertDoesNotThrow(() -> service.returnBike(rental1, campusNord, end1));
+
+        // Le service a survécu et stats a bien reçu les notifications
+        assertEquals(1, stats.getNbRentalStarted());
+        assertEquals(1, stats.getNbRentalFinished());
     }
 }
