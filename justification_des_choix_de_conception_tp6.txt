@@ -1,0 +1,38 @@
+UPPA Mobility — Justification des choix de conception (TP6)
+============================================================
+
+EXO 1 : Pattern Repository et séparation des responsabilités
+------------------------------------------------------------
+Nous isolons la persistance dans un package dédié (`mobility.infrastructure.repository`) afin que le domaine métier (`Bike`, `ElectricBike`, `Station`) ne connaisse ni le format texte ni le chemin des fichiers.
+
+Pour respecter le principe Repository, nous définissons l'interface `StationRepository` avec les opérations de sauvegarde (`save`) et de chargement (`load`) des stations. Le choix d'une abstraction permet de faire évoluer le stockage (par exemple vers une base de données) sans modifier les règles métier.
+
+Nous proposons deux implémentations : `InMemoryStationRepository` (utile pour les tests rapides et l'isolation) et `FileStationRepository` (persistance sur disque). Les erreurs d'entrée/sortie, de format ou de capacité sont remontées de manière explicite via `PersistenceException`, ce qui évite d'avaler silencieusement une panne ou de retourner un état partiellement reconstruit.
+
+
+EXO 2 : Sérialisation et désérialisation
+----------------------------------------
+Pour conserver les stations et les vélos (périmètre TP6, sans utilisateurs ni locations actives), nous concevons un composant dédié `StationSerializer` responsable uniquement de la conversion objet <-> texte.
+
+Le format texte retenu conserve pour chaque station son nom et sa capacité, puis pour chaque vélo son identifiant, son type (`Bike` ou `ElectricBike`) et, le cas échéant, son niveau de batterie. Lors de la désérialisation, la distinction du type concret permet de reconstruire la bonne sous-classe tout en respectant les invariants métier (capacité maximale de la station, règles de batterie).
+
+En cas de ligne malformée, incomplète ou incohérente, la désérialisation lève une `PersistenceException` afin de garantir qu'aucun état incomplet ou corrompu ne soit exploité.
+
+
+EXO 3 : Persistance dans un fichier
+-----------------------------------
+Dans `FileStationRepository`, nous séparons clairement la gestion du système de fichiers (ouverture, lecture, écriture, vérification d'existence) de l'interprétation du contenu déléguée à `StationSerializer`.
+
+Les classes du domaine ne reçoivent jamais de `Path` ni d'API I/O. Si le fichier est absent ou illisible, le comportement est traité explicitement via `PersistenceException` plutôt que par un retour silencieux ambigu.
+
+
+EXO 4 : Intégration et validation
+---------------------------------
+Nous vérifions l'intégration de bout en bout avec un scénario multi-stations comprenant des vélos classiques et électriques, puis une sauvegarde suivie d'un rechargement dans de nouveaux objets pour contrôler la conservation des capacités, des types et des niveaux de batterie.
+
+La validation JUnit 5 couvre `StationSerializerTest`, `FileStationRepositoryTest` et `InMemoryStationRepositoryTest` (incluant les cas de fichiers ou contenus invalides), en complément de la non-régression sur les tests des TP précédents.
+
+
+Synthèse et limites connues
+---------------------------
+La séparation domaine / sérialisation / stockage limite le couplage et facilite l'ajout futur d'un autre backend `StationRepository`. Les limites assumées restent celles du périmètre TP6 : absence de persistance des utilisateurs, des locations actives et de l'historique, ainsi que la sensibilité du format texte aux caractères réservés dans les noms ou identifiants.

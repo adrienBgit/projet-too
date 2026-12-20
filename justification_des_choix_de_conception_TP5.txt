@@ -1,0 +1,45 @@
+UPPA Mobility — Justification des choix de conception
+=====================================================
+
+EXO 1 : Pattern Strategy
+------------------------
+Nous créons un sous-dossier `mobility.pricing_strategy` pour isoler la tarification et offrir une meilleure architecture au projet.
+
+Pour respecter le pattern Strategy demandé, nous créons trois fichiers : une interface `PricingStrategy` et deux classes concrètes (`FlatRatePricingStrategy` et `PerMinutePricingStrategy`).
+
+L'interface `PricingStrategy` définit un contrat simple avec une unique méthode `double calculCost(Rental rental)`. Le choix d'une interface permet de définir un contrat de tarification sans imposer de données ni d'héritage.
+
+Dans la classe `FlatRatePricingStrategy`, nous définissons un tarif forfaitaire fixe `PrixBase` à `2.0` euros. Dans `calculCost`, nous vérifions que la location n'est pas `null` et qu'elle n'est plus active (en levant une `IllegalStateException` sinon) avant de renvoyer le montant du forfait.
+
+Dans la classe `PerMinutePricingStrategy`, nous définissons un tarif à la minute `pricePerMinute` à `0.05` euro. Nous effectuons les mêmes vérifications de sécurité sur la location, puis nous calculons la durée écoulée en minutes grâce à `Duration.between(rental.getStartTime(), rental.getReturnTime()).toMinutes()` afin de renvoyer le coût total.
+
+
+EXO 2 : Pattern Template Method
+-------------------------------
+Pour respecter le pattern Template Method demandé, nous mettons à jour les classes `Bike` et `ElectricBike`.
+
+Dans `Bike`, nous ajoutons une méthode `protected boolean canBeRentedSpecific()` qui renvoie `true` par défaut et sert de point d'extension pour les sous-classes. Nous déclarons la méthode `canBeRented()` en `public final` afin qu'elle renvoie `this.isAvailable() && this.canBeRentedSpecific()`, garantissant ainsi que le squelette de la vérification ne soit pas altéré par l'héritage.
+
+Dans `ElectricBike`, nous redéfinissons `canBeRentedSpecific()` avec `@Override` pour imposer une condition supplémentaire : le niveau de batterie (`batteryLevel`) doit être supérieur ou égal à `10`. De cette façon, nous respectons pleinement les principes du pattern Template Method.
+
+
+EXO 3 : Pattern Observer
+------------------------
+Nous créons un sous-dossier `mobility.observer` pour isoler la logique de notification dans un package dédié et garder une architecture propre.
+
+Pour respecter le pattern Observer demandé, nous mettons en place une interface `RentalObserver`, deux observateurs concrets (`RentalStatsObserver` et `RentalAffichageObserver`), ainsi qu'une liste d'observateurs `private final List<RentalObserver> ListeObserver` gérée dans `MobilityService`.
+
+L'interface `RentalObserver` définit deux méthodes de notification : `onRentalStarted(Rental rental)` lorsqu'un emprunt réussit et `onRentalFinished(Rental rental)` lorsqu'une restitution réussit. Cela permet à n'importe quel composant de réagir aux événements sans modifier la logique métier de location.
+
+La classe `RentalStatsObserver` implémente `RentalObserver` avec deux compteurs primitifs `int` (`nbRentalStarted` et `nbRentalFinished`) initialisés à `0` dans le constructeur. Elle incrémente le compteur correspondant lors de chaque notification et propose les getters `getNbRentalStarted()` et `getNbRentalFinished()` pour faciliter les vérifications dans les tests.
+
+La classe `RentalAffichageObserver` implémente `RentalObserver` pour afficher un message formaté dans la console (avec le nom de l'utilisateur et l'identifiant du vélo) lors d'un emprunt ou d'une restitution réussie. Elle nous permet d'avoir un second observateur qui réagit aux mêmes événements sans surcharger `MobilityService`.
+
+Dans `MobilityService`, nous ajoutons les méthodes `addObserver` et `removeObserver` pour gérer l'abonnement dynamique. Nous déclarons `ListeObserver` en `private final` afin d'éviter toute réassignation accidentelle de la référence tout en autorisant l'ajout et le retrait d'abonnés.
+
+Nous déclenchons les notifications via `NotifRentalSuccess(rental)` et `NotifReturnSuccess(rental)` uniquement après la réussite des opérations `rentBike` et `returnBike` (sans rejeu de l'historique pour un nouvel abonné). Enfin, nous entourons chaque appel d'observateur d'un bloc `try / catch` afin qu'une erreur dans un observateur ne fasse pas échouer l'opération métier et n'empêche pas la notification des autres observateurs.
+
+
+Validation finale
+-----------------
+Nous validons l'ensemble du projet dans `MobilityServiceTest` avec des tests JUnit 5 couvrant le cycle nominal et l'abonnement différé (`observerTest`), le désabonnement (`removeObserverStopsNotifications`) et la résilience face à un observateur qui lève une exception (`failingObserverDoesNotBreakServiceOrOtherObservers`). Nous vérifions également la non-régression sur les tests des TP précédents et maintenons `mobility.log` hors du dépôt Git.
