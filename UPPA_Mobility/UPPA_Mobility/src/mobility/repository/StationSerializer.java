@@ -7,6 +7,11 @@ import mobility.ElectricBike;
 import mobility.Station;
 import mobility.mobility_errors.PersistenceException;
 
+
+// _nomstation1;capacitestation1|idvelo1;typevelo1;isavailable1;batterievelo1|idvelo2;typevelo2;isavailable2;batterievelo2
+
+
+
 public class StationSerializer {
 
     public String serializer(List<Station> stations) throws PersistenceException {
@@ -19,18 +24,18 @@ public class StationSerializer {
             if (station == null) {
                 throw new PersistenceException("Station = null");
             }
-            message += station.getName() + "|" + station.getCapacity();
+            message += "_" + station.getName() + ";" + station.getCapacity() + "|";
             for (Bike bike : station.getListeBike()) {
                 if (bike == null) {
                     throw new PersistenceException("Bike = null dans la station " + station.getName());
                 }
+                int niveauBatterie = -1;
                 String typeVelo = bike.getClass().getSimpleName();
-                message += "|" + bike.getId() + "|" + typeVelo + "|" + bike.isAvailable();
                 if (bike instanceof ElectricBike eb) {
-                    message += "|" + eb.getBatteryLevel();
+                    niveauBatterie = eb.getBatteryLevel();
                 }
+                message += "|" + bike.getId() + ";" + typeVelo + ";" + bike.isAvailable() + ";" + niveauBatterie;
             }
-            message += "\n";
         }
         return message;
     }
