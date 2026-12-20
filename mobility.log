@@ -652,3 +652,57 @@
 [2026-12-20 21:53:34] [INFO] - Emprunt accepté: B-104
 [2026-12-20 21:53:34] [INFO] - Emprunt accepté: B-104
 [2026-12-20 21:53:34] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:13:04] [ERREUR] - La station d'arrivée est déjà pleine
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:13:04] [INFO] - Retour accepté : EB-201
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-202
+[2026-12-20 22:13:04] [INFO] - Retour accepté : EB-201
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:13:04] [ERREUR] - Le vélo EB-201 est déjà loué
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:13:04] [INFO] - Retour accepté : EB-201
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:13:04] [ERREUR] - Le vélo EB-201 est indisponible
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:13:04] [INFO] - Retour accepté : EB-201
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: EB-202
+[2026-12-20 22:13:04] [INFO] - Retour accepté : EB-202
+[2026-12-20 22:13:04] [ERREUR] - Le vélo EB-201 est indisponible
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:13:04] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:18:12] [ERREUR] - La station d'arrivée est déjà pleine
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:18:12] [INFO] - Retour accepté : EB-201
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-202
+[2026-12-20 22:18:12] [INFO] - Retour accepté : EB-201
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:18:12] [ERREUR] - Le vélo EB-201 est déjà loué
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:18:12] [INFO] - Retour accepté : EB-201
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:18:12] [ERREUR] - Le vélo EB-201 est indisponible
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-201
+[2026-12-20 22:18:12] [INFO] - Retour accepté : EB-201
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: EB-202
+[2026-12-20 22:18:12] [INFO] - Retour accepté : EB-202
+[2026-12-20 22:18:12] [ERREUR] - Le vélo EB-201 est indisponible
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: B-104
+[2026-12-20 22:18:12] [INFO] - Emprunt accepté: B-104
