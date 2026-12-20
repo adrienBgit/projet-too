@@ -1,0 +1,1 @@
+_CampusNord;10||EB-01;ElectricBike;true;100_Bibliotheque;7||B-02;Bike;true;-1|EB-02;ElectricBike;true;88|B-01;Bike;true;-1
