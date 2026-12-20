@@ -1,6 +1,6 @@
 package mobility.observer;
 
-import mobility.Rental;
+import mobility.domaine.Rental;
 
 public interface RentalObserver {
     void onRentalStarted(Rental rental);

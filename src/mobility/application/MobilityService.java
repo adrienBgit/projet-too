@@ -1,16 +1,20 @@
-package mobility;
+package mobility.application;
 
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import mobility.mobility_errors.RentalProcessingException;
-import mobility.mobility_errors.RentalRejectedException;
-import mobility.mobility_errors.StationFullException;
+import mobility.domaine.mobility_errors.RentalProcessingException;
+import mobility.domaine.mobility_errors.RentalRejectedException;
+import mobility.domaine.mobility_errors.StationFullException;
 import mobility.observer.RentalObserver;
-import mobility.logging.EventLogger;
-import mobility.logging.FileEventLogger;
+import mobility.domaine.Bike;
+import mobility.domaine.Rental;
+import mobility.domaine.Station;
+import mobility.domaine.User;
+import mobility.infrastructure.logging.EventLogger;
+import mobility.infrastructure.logging.FileEventLogger;
 import java.io.IOException;
 
 

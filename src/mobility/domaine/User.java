@@ -1,4 +1,4 @@
-package mobility;
+package mobility.domaine;
 
 public class User{
 	private String id_User;

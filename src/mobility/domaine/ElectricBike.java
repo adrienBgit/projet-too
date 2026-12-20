@@ -1,4 +1,4 @@
-package mobility;
+package mobility.domaine;
 
 public class ElectricBike extends Bike { // extends pour l'heritage 
     private int batteryLevel;

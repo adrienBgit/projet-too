@@ -9,14 +9,14 @@ import java.time.LocalDateTime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import mobility.Bike;
-import mobility.MobilityService;
-import mobility.Rental;
-import mobility.Station;
-import mobility.User;
-import mobility.pricing_strategy.FlatRatePricingStrategy;
-import mobility.pricing_strategy.PerMinutePricingStrategy;
-import mobility.pricing_strategy.PricingStrategy;
+import mobility.application.MobilityService;
+import mobility.domaine.Bike;
+import mobility.domaine.Rental;
+import mobility.domaine.Station;
+import mobility.domaine.User;
+import mobility.domaine.pricing_strategy.FlatRatePricingStrategy;
+import mobility.domaine.pricing_strategy.PerMinutePricingStrategy;
+import mobility.domaine.pricing_strategy.PricingStrategy;
 
 public class PricingStrategyTest {
 

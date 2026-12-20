@@ -3,7 +3,7 @@ package mobility.test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
-import mobility.Bike;
+import mobility.domaine.Bike;
 
 public class BikeTest {
     @Test

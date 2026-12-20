@@ -3,8 +3,8 @@ package mobility.test;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import mobility.logging.EventLogger;
-import mobility.logging.FileEventLogger;
+import mobility.infrastructure.logging.EventLogger;
+import mobility.infrastructure.logging.FileEventLogger;
 
 import java.io.IOException;
 import java.nio.file.Files;

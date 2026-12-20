@@ -1,8 +1,8 @@
-package mobility.pricing_strategy;
+package mobility.domaine.pricing_strategy;
 
 import java.time.Duration; // Importation de la classe Duration pour calculer la durée entre deux instants
 
-import mobility.Rental;
+import mobility.domaine.Rental;
 
 
 public class PerMinutePricingStrategy implements PricingStrategy {

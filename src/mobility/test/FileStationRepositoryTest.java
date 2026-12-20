@@ -4,11 +4,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import mobility.Bike;
-import mobility.ElectricBike;
-import mobility.Station;
-import mobility.mobility_errors.PersistenceException;
-import mobility.repository.FileStationRepository;
+
+import mobility.domaine.Bike;
+import mobility.domaine.ElectricBike;
+import mobility.domaine.Station;
+import mobility.domaine.mobility_errors.PersistenceException;
+import mobility.infrastructure.repository.FileStationRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

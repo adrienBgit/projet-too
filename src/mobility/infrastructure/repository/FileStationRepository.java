@@ -1,4 +1,4 @@
-package mobility.repository;
+package mobility.infrastructure.repository;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -6,8 +6,9 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
 import java.util.ArrayList;
-import mobility.Station;
-import mobility.mobility_errors.PersistenceException;
+
+import mobility.domaine.Station;
+import mobility.domaine.mobility_errors.PersistenceException;
 
 
 public class FileStationRepository implements StationRepository{

@@ -1,4 +1,4 @@
-package mobility.mobility_errors;
+package mobility.domaine.mobility_errors;
 
 public class RentalRejectedException extends IllegalStateException{
     public RentalRejectedException(String message){

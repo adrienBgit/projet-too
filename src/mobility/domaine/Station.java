@@ -1,4 +1,4 @@
-package mobility;
+package mobility.domaine;
 
 import java.util.ArrayList;
 import java.util.List;

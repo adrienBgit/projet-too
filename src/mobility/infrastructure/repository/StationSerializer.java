@@ -1,11 +1,12 @@
-package mobility.repository;
+package mobility.infrastructure.repository;
 
 import java.util.ArrayList;
 import java.util.List;
-import mobility.Bike;
-import mobility.ElectricBike;
-import mobility.Station;
-import mobility.mobility_errors.PersistenceException;
+
+import mobility.domaine.Bike;
+import mobility.domaine.ElectricBike;
+import mobility.domaine.Station;
+import mobility.domaine.mobility_errors.PersistenceException;
 
 
 // _nomstation1;capacitestation1|idvelo1;typevelo1;isavailable1;batterievelo1|idvelo2;typevelo2;isavailable2;batterievelo2

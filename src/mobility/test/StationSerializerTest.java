@@ -1,11 +1,12 @@
 package mobility.test;
 
 import java.util.List;
-import mobility.Bike;
-import mobility.ElectricBike;
-import mobility.Station;
-import mobility.mobility_errors.PersistenceException;
-import mobility.repository.StationSerializer;
+
+import mobility.domaine.Bike;
+import mobility.domaine.ElectricBike;
+import mobility.domaine.Station;
+import mobility.domaine.mobility_errors.PersistenceException;
+import mobility.infrastructure.repository.StationSerializer;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

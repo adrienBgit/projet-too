@@ -1,5 +1,5 @@
 package mobility.observer;
-import mobility.Rental;
+import mobility.domaine.Rental;
 
 public class RentalStatsObserver implements RentalObserver {
     private int nbRentalStarted;

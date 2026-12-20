@@ -1,4 +1,4 @@
-package mobility;
+package mobility.domaine;
 
 public class Bike{
 	private String id_Bike;

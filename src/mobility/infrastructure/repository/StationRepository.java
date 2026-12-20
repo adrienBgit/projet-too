@@ -1,7 +1,8 @@
-package mobility.repository;
-import mobility.Station;
+package mobility.infrastructure.repository;
 import java.util.List;
-import mobility.mobility_errors.PersistenceException;
+
+import mobility.domaine.Station;
+import mobility.domaine.mobility_errors.PersistenceException;
 
 public interface StationRepository {
     void save(List<Station> stations) throws PersistenceException;
